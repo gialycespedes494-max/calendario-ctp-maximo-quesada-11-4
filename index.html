@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduCalendar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- esta es la barra de navegación -->
+     <nav class="barra">
+        <h1>EDUCALENDAR</h1>
+        <img class="logo" src="imagenes/logo.jpeg" alt="logo">
+        <a href="index.html">Inicio</a>
+        <a href="login.html">Registrarse</a>
+        <a href="info.html">Información</a>
+        <button  class="lupa" onclick="zoomPagina()">A+</button>
+    </nav>
+
+    <!--esta es la bienvenida de la caja de texto  -->
+    <div class="contenido">
+        <p>Tu cole organizado, tu mente tranquila</p>
+        <p>Una plataforma diseñada para mantener a la comunidad estudiantil 
+            organizada ofreciendo acceso rápido a actividades, recordatorios y 
+            enventos importantes del colegio, mediante un calendario digital, 
+            práctico y fácil de usar, ayudando a mejorar la organización y 
+            comunicación dentro de la comunidad educativa.
+        Permitiendo que los usuarios se mantengan informados y organizados desde
+         cualquier dispositivo, además ofrece una estructura sencilla y dinámica 
+         que hace que sea más práctico.</p>
+    </div>
+
+    <!-- este es el carrusel con sus respectivas imagenes -->
+    <div class="carrusel">
+        <div class="carrusel-inner">
+           <div class="slide"><img src="imagenes/incio_clases.jpeg" alt="Slide 1"></div>
+           <div class="slide"><img src="imagenes/torneo_basket.jpeg" alt="Slide 3"></div>
+           <div class="slide"><img src="imagenes/escape_room.jpeg" alt="Slide 4"></div>
+        </div>
+
+        <!-- botones -->
+        <button class="btn-prev" onclick="cambiarSlide(-1)">&#10094;</button>
+        <button class="btn-next" onclick="cambiarSlide(1)">&#10095;</button>
+    
+        <!-- puntos -->
+        <div class="puntos">
+            <span class="punto active" onclick="irASlide(0)"></span>
+            <span class="punto" onclick="irASlide(1)"></span>
+            <span class="punto" onclick="irASlide(2)"></span>
+            <span class="punto" onclick="irASlide(3)"></span>
+        </div>
+
+    </div>
+
+    <!-- el footer  de la we -->
+    <footer>
+    <p>
+        © 2026 Desarrollo Web
+    </p>
+
+    <p>
+        Gialy Céspedes | Naomy Aguilar | Endor Mora
+    </p>
+
+    </footer>
+
+    <script>
+        let actual = 0;
+
+        //contiene todas las imagenes del carrusel
+        const slides = document.querySelectorAll(".slide")
+        const puntos = document.querySelectorAll(".punto")
+
+        //actualiza el carrusel cada el usuario está en esa sección
+        function actualizarCarrusel() {
+            document.querySelector(".carrusel-inner").style.transform = `translateX(-${actual * 100}%)`;
+            puntos.forEach(p => p.classList.remove("active"));
+            puntos[actual].classList.add("active");
+        }
+
+        //cambia la imagen dependiendo del botón
+        function cambiarSlide(direccion) {
+            actual = (actual + direccion + slides.length) % slides.length;
+            actualizarCarrusel();
+        }
+
+        //función para ir a una imagen en específico cada 5 segundos
+        function irASlide(index) {
+            actual = index;
+            actualizarCarrusel();
+        }
+
+        setInterval(() => cambiarSlide(1), 5000)
+
+        //script de la lupa
+        let zoom = 100;
+
+function zoomPagina(){
+
+    if(zoom == 100){
+
+        zoom = 125;
+
+    }else if(zoom == 125){
+
+        zoom = 150;
+
+    }else{
+
+        zoom = 100;
+
+    }
+
+    document.body.style.zoom = zoom + "%";
+
+}
+    </script>
+
+</body>
+
+</html>

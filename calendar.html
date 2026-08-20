@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendario</title>
+    <link rel="stylesheet" href="calender.css">
+</head>
+<body>
+    <nav class="barra">
+        <h1>EDUCALENDAR</h1>
+        <img class="logo" src="imagenes/logo.jpeg" alt="logo">
+        <a href="index.html">Inicio</a>
+        <a href="login.html">Registrarse</a>
+        <a href="info.html">Información</a>
+        <a href="#" onclick="cerrarSesion()">Cerrar sesión</a>
+        <button  class="lupa" onclick="zoomPagina()">A+</button>
+    </nav>
+
+    <!-- este es la estructura del contenedor del calendario -->
+    <div class="contenedor">
+        <!-- aquí es la sección donde se muestra el calendario mensual con sus respectivos botones -->
+        <div class="calendario-box">
+            <div class="cabecera">
+                <!-- cambia de mes -->
+                <button onclick="cambiarMes(-1)">Anterior</button>
+
+                <h2 id="mesActual"></h2>
+                <!-- cambia de mes -->
+                <button onclick="cambiarMes(1)">Siguiente</button>
+            </div>
+            <!-- cabecera con los días de la semana -->
+            <div class="dias-semana">
+                <div>Lun</div>
+                <div>Mar</div>
+                <div>Mié</div>
+                <div>Jue</div>
+                <div>Vie</div>
+                <div>Sáb</div>
+                <div>Dom</div>
+            </div>
+
+            <div id="calendario"></div>
+
+        </div>
+
+        <!-- en este panel se muestran los eventos -->
+        <div class="eventos-box">
+
+            <h2>Eventos del Mes</h2>
+
+            <!-- acá muestra la lista de eventos -->
+            <div id="listaEventos"></div>
+
+        </div>
+
+        <!-- acá el usuario sugiere el evento -->
+        <div class="sugerencias-box">
+
+            <h2>Control de Eventos</h2>
+
+            <!-- campo respectivo para escribir dicha sugerencia -->
+            <input type="text" 
+            id="nombreSugerencia"
+            placeholder="Ingresa el nombre  del evento">
+
+            <!-- campo para selecionar la fecha -->
+            <input type="date"
+            id="fechaSugerencia">
+
+            <!-- muestra las sugerencias -->
+            <button onclick="sugerirEvento()">
+                Enviar Sugerencia
+            </button>
+
+            <div id="listaSugerencias"></div>
+
+        </div>
+        
+
+    </div>
+
+    <!-- pannel exclusivo para el personal administrativo -->
+    <div id="panelAdmin">
+
+        <h2>Administración</h2>
+
+        <input type="text"
+        id="nombreEvento"
+        placeholder="Nombre del evento">
+
+        <input type="date"
+        id="fechaEvento">
+
+        <select id="colorEvento">
+            <option value="rojo">Examen</option>
+            <option value="verde">Acto Cívico</option>
+            <option value="azul">Horario Especial</option>
+            <option value="amarillo">Actividad</option>
+        </select>
+
+        <!-- va a ejecutar la función para agregar el evento al calendario -->
+        <button onclick="agregarEvento()">
+            Agregar Evento
+        </button>
+    </div>
+
+    <!-- Esta es la sección del footer -->
+    <footer>
+
+    <p>
+        © 2026 EDUCALENDAR
+    </p>
+
+    <p>
+        Desarrollo Web |
+        Gialy Céspedes |
+        Naomy Aguilar |
+        Endor Mora
+    </p>
+
+    </footer>
+    
+    <script>
+        //esta variable obtiene los eventos almacenados en localStorage
+        let eventos =
+    JSON.parse(localStorage.getItem("eventos"));
+
+// la condición dice que si no existe eventos guardados cree una lista con los eventos predeterminados  
+if(eventos === null){
+
+    eventos = [
+
+        {
+            nombre:"Día del Padre",
+            fecha:"2026-06-21",
+            tipo:"Celebración",
+            color:"verde"
+        },
+
+        {
+            nombre:"Día de la Madre",
+            fecha:"2026-08-15",
+            tipo:"Celebración",
+            color:"verde"
+        },
+
+        {
+            nombre:"Día del Desarrollador Web",
+            fecha:"2026-08-31",
+            tipo:"Conmemoración",
+            color:"azul"
+        },
+
+        {
+            nombre:"Inicio de Pasantías",
+            fecha:"2026-08-31",
+            tipo:"Pasantía",
+            color:"amarillo"
+        },
+
+        {
+            nombre:"Fin de Pasantías",
+            fecha:"2026-09-11",
+            tipo:"Pasantía",
+            color:"amarillo"
+        }
+
+    ];
+
+    //guarda los eventos en el localStorage
+    localStorage.setItem(
+        "eventos",
+        JSON.stringify(eventos)
+    );
+}
+    
+//verificación si hay un usuario conectado
+const usuarioActual =
+JSON.parse(
+    localStorage.getItem("usuarioActual")
+);
+
+//para que el usuario se registre, en caso de no hacerlo va dar error
+if(usuarioActual === null){
+    alert("Debe registrarse  primero");
+
+    window.location.href = "login.html";
+}
+
+//Oculta el panel admin para los usuarios q no tienen dicho permiso
+if(usuarioActual.tipo !== "administrativo"){
+
+    document.getElementById("panelAdmin")
+    .style.display = "none";
+}
+
+//lista de los meses
+const meses = [
+    "Enero","Febrero","Marzo","Abril",
+    "Mayo","Junio","Julio","Agosto",
+    "Septiembre","Octubre","Noviembre","Diciembre"
+];
+
+//va a obtener las sugerencias guardadas
+let sugerencias = JSON.parse(
+    localStorage.getItem("sugerencias")
+) || [];
+
+//esta línea es donde el calendario se muestra (en junio por temas de eventos actuales)
+let fechaActual = new Date();
+
+//sufiere el evento
+function sugerirEvento(){
+    //obtiene el nombre que el usuario recibe 
+    const nombre =
+    document.getElementById("nombreSugerencia").value;
+
+    //fecha seleccionada
+    const fecha =
+    document.getElementById("fechaSugerencia").value;
+
+    //verifica que lso campos están completos
+    if(nombre === "" || fecha === ""){
+        alert("Complete todos los campos");
+        return;
+    }
+
+    sugerencias.push({
+        nombre:nombre,
+        fecha:fecha,
+        estado:"pendiente"
+    });
+
+    //guarda las sugerencias actualizadas
+    localStorage.setItem(
+        "sugerencias",
+        JSON.stringify(sugerencias)
+    );
+
+    alert("Sugerencia enviada correctamente");
+
+    //actualiza  la lista
+    mostrarSugerencias();
+}
+
+// Muestra las sugerencias enviadas
+function mostrarSugerencias(){
+
+    const lista =
+    document.getElementById("listaSugerencias");
+
+    if(!lista){
+        return;
+    } 
+
+    //limpia la lista
+    lista.innerHTML = "";
+
+    //Acá se recorre las sugerencias guardadas
+    sugerencias.forEach((sugerencia, indice)=>{
+
+        //se almacenan todos los botones
+        let botones = "";
+
+        if(usuarioActual.tipo === "administrativo"){
+             botones = `
+                <button onclick="aprobarSugerencia(${indice})">
+                    Aprobar
+                </button>
+
+                <button onclick="rechazarSugerencia(${indice})">
+                    Rechazar
+                </button>
+            `;
+        }
+
+        //genera tarjetas visuales con cada sugerencia
+        lista.innerHTML += `
+
+        <div class="evento-card">
+
+            <strong>
+                ${sugerencia.nombre}
+            </strong>
+
+            <p>
+                ${sugerencia.fecha}
+            </p>
+
+            ${botones}
+
+        </div>
+
+        `;
+    });
+}
+
+function aprobarSugerencia(indice){
+
+    //verifica los permisos antes de cambiar algo
+    if(usuarioActual.tipo !== "administrativo"){
+        alert("No tiene permisos");
+        return;
+    }
+
+    //acá se muestra los elementos de los eventos
+    eventos.push({
+        nombre:sugerencias[indice].nombre,
+        fecha:sugerencias[indice].fecha,
+        tipo:"Actividad",
+        color:"amarillo"
+    });
+    //guarda los eventos
+    localStorage.setItem(
+        "eventos",
+        JSON.stringify(eventos)
+    );
+
+    sugerencias.splice(indice,1);
+
+    //guarda laas sugerecias
+    localStorage.setItem(
+        "sugerencias",
+        JSON.stringify(sugerencias)
+    );
+
+    //muestra el el calendario y sus sugerencias
+    generarCalendario();
+    mostrarSugerencias();
+
+    //notifica si el evento fue aprobado
+    alert("Evento aprobado");
+}
+
+//función para los admis puedan rechazar dicha sugerencia
+function rechazarSugerencia(indice){
+
+    if(usuarioActual.tipo !== "administrativo"){
+        alert("No tiene permisos");
+        return;
+    }
+
+    sugerencias.splice(indice,1);
+
+    localStorage.setItem(
+        "sugerencias",
+        JSON.stringify(sugerencias)
+    );
+
+    mostrarSugerencias();
+
+    //notifica si el evento no se guardó
+    alert("Evento rechazado");
+}
+
+//acá se genera el calendario
+function generarCalendario(){
+
+    //genera año y mes
+    const año = fechaActual.getFullYear();
+    const mes = fechaActual.getMonth();
+
+    document.getElementById("mesActual").textContent =
+    meses[mes] + " " + año;
+
+    const calendario =
+    document.getElementById("calendario");
+
+    calendario.innerHTML = "";
+
+    const primerDia =
+    new Date(año, mes, 1).getDay();
+
+    const diasMes =
+    new Date(año, mes + 1, 0).getDate();
+
+    let ajuste = primerDia === 0 ? 6 : primerDia - 1;
+
+    for(let i = 0; i < ajuste; i++){
+        calendario.innerHTML += '<div class="vacio"></div>';
+    }
+
+    for(let dia = 1; dia <= diasMes; dia++){
+
+        let puntos = "";
+
+        eventos.forEach(evento => {
+
+            const partes = evento.fecha.split("-")
+
+            const fecha = new Date(
+                partes[0],
+                partes[1] - 1,
+                partes[2]
+            );
+
+            if( //acá contienen atributos asignados según su función
+                fecha.getDate() === dia &&
+                fecha.getMonth() === mes &&
+                fecha.getFullYear() === año
+            ){
+                puntos += `
+                    <span class="punto ${evento.color}"></span>
+                `;
+            }
+        });
+
+        calendario.innerHTML += `
+            <div class="dia">
+                <div class="numero-dia">${dia}</div>
+
+                <div class="contenedor-puntos">
+                    ${puntos}
+                </div>
+            </div>
+        `;
+    }
+
+    mostrarEventos(mes, año);
+}
+
+function mostrarEventos(mes, año){
+
+    const lista =
+    document.getElementById("listaEventos");
+
+    lista.innerHTML = "";
+
+    eventos.forEach(evento => {
+
+        const partes = evento.fecha.split("-")
+
+            const fecha = new Date(
+                partes[0],
+                partes[1] - 1,
+                partes[2]
+            );
+
+        if(
+            fecha.getMonth() === mes &&
+            fecha.getFullYear() === año
+        ){
+
+            lista.innerHTML += `
+                <div class="evento-card">
+
+                    <span class="punto ${evento.color}"></span>
+
+                    <strong>${evento.nombre}</strong>
+
+                    <p>${evento.fecha}</p>
+
+                    <p>${evento.tipo}</p>
+
+                     ${
+                        usuarioActual.tipo === "administrativo"
+                        ? `<button onclick="eliminarEvento(${eventos.indexOf(evento)})">
+                        Eliminar
+                        </button>`
+                     : ""
+                }
+
+            </div>
+        `;
+        }
+    });
+}
+
+function cambiarMes(valor){
+
+    fechaActual.setMonth(
+        fechaActual.getMonth() + valor
+    );
+
+    generarCalendario()
+
+}
+
+function agregarEvento(){
+
+    if(usuarioActual.tipo !== "administrativo"){
+        alert("No tiene los permiso requeridos");
+        return;
+    }
+
+    const nombre =
+    document.getElementById("nombreEvento").value;
+
+    const fecha = 
+    document.getElementById("fechaEvento").value;
+
+    const color = 
+    document.getElementById("colorEvento").value;
+
+    if(nombre === "" || fecha === ""){
+        alert("Complete toodos los campos")
+        return;
+    }
+
+    //array q agrega el evento
+    eventos.push({
+        nombre:nombre,
+        fecha:fecha,
+        tipo:"Evento",
+        color:color
+    });
+
+    localStorage.setItem(
+        "eventos",
+        JSON.stringify(eventos)
+    );
+    generarCalendario();
+
+    alert("Evento agregado exitosamente");
+
+}
+
+ function eliminarEvento(indice){
+    alert("No tienes los permisos");
+    return;
+ }
+
+
+localStorage.setItem(
+    "eventos",
+    JSON.stringify(eventos)
+);
+
+//elimina el evento
+function eliminarEvento(indice){
+
+    //si no es admi no cumple con las específicaciones 
+    if(usuarioActual.tipo !== "administrativo"){
+        alert("No tiene permisos");
+        return;
+    }
+
+    //permite eliminar el evento
+    const confirmar = confirm(
+        "¿Desea eliminar este evento?"
+    );
+
+    //acá es para confirmar el evento
+    if(!confirmar){
+        return;
+    }
+
+    eventos.splice(indice, 1);
+
+    localStorage.setItem(
+        "eventos",
+        JSON.stringify(eventos)
+    );
+
+    generarCalendario();
+
+    //notifica si un evento fue eliminado
+    alert("Evento eliminado");
+}
+
+//esta función permite cerrar la sesión 
+function cerrarSesion(){
+
+    const confirmar = confirm(
+        "¿Está seguro que desea cerrar sesión?"
+    );
+
+
+    if(confirmar){
+
+        localStorage.removeItem(
+            "usuarioActual"
+        );
+
+
+        alert(
+            "Sesión cerrada correctamente"
+        );
+
+
+        window.location.href =
+        "login.html";
+
+    }
+
+}
+
+ //script de la lupa
+        let zoom = 100;
+
+function zoomPagina(){
+
+    if(zoom == 100){
+
+        zoom = 125;
+
+    }else if(zoom == 125){
+
+        zoom = 150;
+
+    }else{
+
+        zoom = 100;
+
+    }
+
+    document.body.style.zoom = zoom + "%";
+
+}
+
+generarCalendario();
+mostrarSugerencias();
+    </script>
+
+
+
+</body>
+</html>

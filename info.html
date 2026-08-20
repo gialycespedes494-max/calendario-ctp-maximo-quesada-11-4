@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CTP. Máximo Quesada</title>
+    <link rel="stylesheet" href="info.css">
+</head>
+<body>
+
+     <nav class="barra">
+        <h1>EDUCALENDAR</h1>
+        <img class="logo" src="imagenes/logo.jpeg" alt="logo">
+        <a href="index.html">Inicio</a>
+        <a href="login.html">Registrarse</a>
+        <a href="info.html">Información</a>
+        <button  class="lupa" onclick="zoomPagina()">A+</button>
+    </nav>
+
+    <section class="colegio">
+
+    <h2>Colegio Técnico Profesional Máximo Quesada</h2>
+
+    <p class="descripcion">
+        El Colegio Técnico Profesional Máximo Quesada brinda una educación
+        técnica que permite a los estudiantes desarrollar habilidades
+        profesionales y prepararse para el mundo laboral mediante diferentes
+        especialidades.
+    </p>
+
+
+    <div class="especialidades">
+
+
+        <div class="tarjeta">
+
+            <h3>Desarrollo Web</h3>
+
+            <p>
+                Especialidad enfocada en la creación y diseño de sitios web,
+                programación, bases de datos, utilizando herramientas tecnológicas actuales.
+                Y conceptos prácticos de las áreas de TI.
+            </p>
+
+        </div>
+
+
+        <div class="tarjeta">
+
+            <h3>Administración y Logística</h3>
+
+            <p>
+                Formación en gestión empresarial, organización de procesos,
+                manejo de recursos, planificación, control de inventarios,
+                distribución de productos y coordinación de operaciones dentro
+                de una empresa.
+            </p>
+
+        </div>
+
+
+        <div class="tarjeta">
+
+            <h3>Contabilidad</h3>
+
+            <p>
+                Enseña el manejo de información financiera, registros contables,
+                elaboración de documentos, análisis económico y control de los
+                recursos de una organización.
+            </p>
+
+        </div>
+
+
+        <div class="tarjeta">
+
+            <h3>Banca y Finanzas</h3>
+
+            <p>
+                Orientada al conocimiento del sistema financiero, servicios
+                bancarios, administración del dinero, análisis financiero y
+                procesos relacionados con entidades económicas.
+            </p>
+
+        </div>
+
+
+        <div class="tarjeta">
+
+            <h3>Gerencia y Producción en Cocina</h3>
+
+            <p>
+                Especialidad enfocada en la atención turística, gastronomía,
+                preparación y presentación de platillos, servicio al cliente,
+                cultura, experiencias turísticas y organización de actividades
+                relacionadas con el turismo.
+            </p>
+
+        </div>
+
+
+        <div class="tarjeta">
+
+            <h3>Electrónica Industrial</h3>
+
+            <p>
+                Formación en sistemas electrónicos, circuitos, mantenimiento,
+                automatización y tecnologías utilizadas en ambientes
+                industriales.
+            </p>
+
+        </div>
+
+
+        <div class="tarjeta">
+
+            <h3>Ejecutivo Comercial y Servicio al Cliente</h3>
+
+            <p>
+                Desarrolla habilidades de comunicación, ventas, negociación,
+                relaciones comerciales y atención profesional a los clientes.
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+     <footer>
+    <p>
+        © 2026 Desarrollo Web
+    </p>
+
+    <p>
+        Gialy Céspedes | Naomy Aguilar | Endor Mora
+    </p>
+
+    </footer>
+
+    <script>
+        //script de la lupa
+        let zoom = 100;
+
+function zoomPagina(){
+
+    if(zoom == 100){
+
+        zoom = 125;
+
+    }else if(zoom == 125){
+
+        zoom = 150;
+
+    }else{
+
+        zoom = 100;
+
+    }
+
+    document.body.style.zoom = zoom + "%";
+
+}
+    </script>
+    
+</body>
+</html>

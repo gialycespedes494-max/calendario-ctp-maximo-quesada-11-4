@@ -1,0 +1,384 @@
+/* fondo general */
+body{
+
+    font-family:Arial, Helvetica, sans-serif;
+
+    margin:0;
+
+    background:
+
+    linear-gradient(
+
+        135deg,
+
+        #f7f3f4,
+
+        #e2ccd6
+
+    );
+
+}
+
+
+
+/* barra navegación */
+.barra{
+
+    background:#5a1835;
+
+    padding:15px 25px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:20px;
+
+    box-shadow:
+
+    0 5px 15px rgba(90,24,53,0.35);
+
+}
+
+
+
+/* título */
+.barra h1{
+
+    color:white;
+
+    margin-right:auto;
+
+    letter-spacing:1px;
+
+}
+
+/* enlaces */
+.barra a{
+
+    color:white;
+
+    text-decoration:none;
+
+    transition:0.3s;
+
+}
+
+
+.barra a:hover{
+
+    color:#e1b4c7;
+
+    transform:translateY(-3px);
+
+}
+
+
+
+/* logo */
+.logo{
+
+    width:55px;
+
+    height:55px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+}
+
+/* boton de la lupa */
+.lupa{
+    background: #7d294f;
+    color: white;
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    font-size: 22px;
+    cursor: pointer;
+    transition: .3s;
+    box-shadow: 0 5px 12px rgba(90,24,53,.25);
+}
+
+.lupa:hover{
+    background: #9b3d67;
+    transform: scale(1.08);
+}
+
+/* sección colegio */
+.colegio{
+
+    width:85%;
+
+    margin:50px auto;
+
+    text-align:center;
+
+}
+
+
+/* título */
+.colegio h2{
+
+    color:#5a1835;
+
+    font-size:34px;
+
+}
+
+/* descripción */
+.descripcion{
+
+    background:white;
+
+    padding:30px;
+
+    border-radius:20px;
+
+    color:#4a1c2d;
+
+    line-height:1.8;
+
+    border-left:
+
+    7px solid #7d294f;
+
+    box-shadow:
+
+    0 10px 25px rgba(90,24,53,0.20);
+
+}
+
+/* tarjetas */
+.especialidades{
+
+    margin-top:45px;
+
+    display:grid;
+
+    grid-template-columns:
+
+    repeat(auto-fit,minmax(270px,1fr));
+
+    gap:30px;
+
+}
+
+/* diseño tarjetas */
+.tarjeta{
+
+    background:
+
+    linear-gradient(
+
+        145deg,
+
+        #ffffff,
+
+        #e6d2dc
+
+    );
+
+    padding:25px;
+
+    border-radius:20px;
+
+    border:
+
+    2px solid #7d294f;
+
+    box-shadow:
+
+    0 12px 30px rgba(90,24,53,0.25);
+
+    position:relative;
+
+    overflow:hidden;
+
+    transition:0.4s;
+
+}
+
+/* detalle de esquina */
+.tarjeta::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:140px;
+
+    height:140px;
+
+    background:
+
+    linear-gradient(
+
+        45deg,
+
+        #5a1835,
+
+        #9b3f68
+
+    );
+
+    opacity:0.18;
+
+    border-radius:50%;
+
+    top:-60px;
+
+    right:-60px;
+
+    transition:0.4s;
+
+}
+
+/* línea inferior */
+.tarjeta::after{
+
+    content:"";
+
+    position:absolute;
+
+    bottom:0;
+
+    left:0;
+
+    width:100%;
+
+    height:4px;
+
+    background:#7d294f;
+
+}
+
+/* interacción */
+.tarjeta:hover{
+
+    transform:
+
+    translateY(-8px);
+
+    box-shadow:
+
+    0 20px 40px rgba(90,24,53,0.35);
+
+}
+
+.tarjeta:hover::before{
+
+    transform:scale(1.3);
+
+}
+
+/* títulos */
+.tarjeta h3{
+
+
+    color:#5a1835;
+
+
+    text-align:center;
+
+
+    font-size:23px;
+
+
+    position:relative;
+
+
+}
+
+/* decoración título */
+.tarjeta h3::after{
+
+    content:"";
+
+    display:block;
+
+    width:60px;
+
+    height:4px;
+
+    background:#7d294f;
+
+    margin:12px auto;
+
+    border-radius:10px;
+
+}
+
+/* texto */
+.tarjeta p{
+
+    color:#4a1c2d;
+
+    line-height:1.8;
+
+    position:relative;
+
+}
+
+/* footer */
+footer{
+
+    background:#5a1835;
+
+    color:white;
+
+    text-align:center;
+
+    padding:25px;
+
+    margin-top:50px;
+
+    border-top:
+
+    4px solid #7d294f;
+
+    box-shadow:
+
+    0 -5px 15px rgba(90,24,53,0.30);
+
+}
+
+footer p{
+
+    margin:8px;
+
+}
+
+/* responsive */
+@media(max-width:700px){
+
+
+    .barra{
+
+        flex-direction:column;
+
+        text-align:center;
+
+    }
+
+    .barra h1{
+
+        margin:auto;
+
+    }
+
+    .colegio{
+
+        width:90%;
+
+    }
+
+    .tarjeta{
+
+        text-align:center;
+
+    }
+
+}
